@@ -1,0 +1,146 @@
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Register</title>
+        <script src="./js/tailwindcss.js"></script>
+        <script src="./js/tailwind-config.js"></script>
+    </head>
+    <body class="min-h-screen bg-floodlight text-ink antialiased">
+        <header
+            class="border-b border-chalkline bg-floodlight/95 backdrop-blur sticky top-0 z-30"
+        >
+            <div
+                class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between"
+            >
+                <div class="flex items-center gap-6">
+                    <a
+                        aria-current="page"
+                        class="font-display text-2xl tracking-wide text-pitch active"
+                        href="fixture-list.html"
+                        data-discover="true"
+                        >FWC26</a
+                    >
+                    <nav
+                        class="hidden sm:flex items-center gap-6 font-medium text-ink/70"
+                    >
+                        <a
+                            aria-current="page"
+                            class="text-pitch active"
+                            href="fixture-list.html"
+                            data-discover="true"
+                            >Fixtures</a
+                        >
+                    </nav>
+                </div>
+                <div class="flex items-center gap-6">
+                    <a
+                        href="login.html"
+                        class="hover:text-pitch transition-colors"
+                        >Login</a
+                    ><a
+                        href="register.html"
+                        class="hover:text-pitch transition-colors"
+                        >Register</a
+                    >
+                </div>
+            </div>
+        </header>
+        <main class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10">
+            <div class="mx-auto max-w-md">
+                <div class="text-center mb-8">
+                    <h1 class="font-display text-4xl text-pitch">
+                        Register
+                    </h1>
+                </div>
+
+                <div
+                    id="login-error-banner" 
+                    class="mb-6 rounded-card border border-alert/30 bg-alert/5 px-4 py-3 text-sm text-alert"
+                    role="alert"
+                    data-testid="register-error"
+                >
+                    Invalid request data
+                </div>
+
+                <form
+                    id="register-form"
+                    class="bg-white border border-chalkline rounded-card shadow-ticket p-6 sm:p-8 space-y-5"
+                    action="fixture-list.html"
+                >
+                <div>
+                    <label
+                        for="name"
+                        class="block text-sm font-semibold text-ink mb-1.5"
+                        >Name</label
+                    ><input
+                        id="name"
+                        autocomplete="name"
+                        placeholder="John Doe"
+                        class="w-full rounded-lg border border-chalkline bg-floodlight px-3.5 py-2.5 text-sm text-ink placeholder:text-ink/35 focus:border-pitch focus:ring-2 focus:ring-pitch/15 outline-none transition-colors"
+                        aria-describedby="name-error"
+                        data-testid="name"
+                        type="text"
+                        value=""
+                        name="name"
+                    /> 
+                </div>    
+                <div>
+                        <label
+                            for="email"
+                            class="block text-sm font-semibold text-ink mb-1.5"
+                            >Email address</label
+                        ><input
+                            id="email"
+                            autocomplete="email"
+                            placeholder="you@example.com"
+                            class="w-full rounded-lg border border-chalkline bg-floodlight px-3.5 py-2.5 text-sm text-ink placeholder:text-ink/35 focus:border-pitch focus:ring-2 focus:ring-pitch/15 outline-none transition-colors"
+                            aria-describedby="email-error"
+                            data-testid="email"
+                            type="email"
+                            value=""
+                            name="email"
+                        /> 
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label
+                                for="password"
+                                class="block text-sm font-semibold text-ink"
+                                >Password</label
+                            >
+                        </div>
+                        <input
+                            id="password"
+                            autocomplete="current-password"
+                            placeholder="Enter your password"
+                            class="w-full rounded-lg border border-chalkline bg-floodlight px-3.5 py-2.5 text-sm text-ink placeholder:text-ink/35 focus:border-pitch focus:ring-2 focus:ring-pitch/15 outline-none transition-colors"
+                            aria-describedby="password-error"
+                            data-testid="password"
+                            type="password"
+                            value=""
+                            name="password"
+                        /> 
+                    </div>
+                    <button
+                        type="submit"
+                        id="register-submit"
+                        data-testid="register-submit"
+                        class="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-pitch px-4 py-3 text-sm font-semibold text-floodlight hover:bg-pitch-light active:bg-pitch transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                    >
+                        Register
+                    </button>
+                </form>
+                <p class="mt-6 text-center text-sm text-ink/60">
+                    Already have an account?
+                    <a
+                        data-testid="nav-to-login"
+                        class="font-semibold text-pitch hover:text-pitch-light transition-colors"
+                        href="login.html"
+                        >Login</a
+                    >
+                </p>
+            </div>
+        </main>
+    </body>
+</html>

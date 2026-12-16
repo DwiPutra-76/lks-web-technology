@@ -1,0 +1,165 @@
+:root {
+    --blue: #2b4eff;
+    --ink: #111;
+    --soft: #c9ccff;
+    --muted: #b8bcc6;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background-color: #fff;
+    color: var(--ink);
+    font-family: Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+
+canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+    cursor: grab;
+}
+
+canvas.dragging{cursor: grabbing;}
+canvas.on-node{cursor: pointer;}
+
+.hud {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    gap: 2px;
+    padding: 5px 8px;
+    background: #fff;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    max-width: calc(100vw - 12px);
+}
+
+.hud-btn {
+    align-items: center;
+    display: flex;
+    gap: 6px;
+    padding: 6px 10px;
+    border: none;
+    border-radius: 999px;
+    background-color: #fff;
+    font: 600 12px/1 inherit;
+    font-family: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.hud-btn img {
+    width: 14px;
+    height: 14px;
+    display: block;
+}
+
+.hud-btn:hover:not(:disabled) {
+    background: #eef0ff;
+}
+
+.hud.btn:disabled {
+    color: var(--muted);
+    cursor: default;
+}
+
+.hud-btn:disabled img {
+    opacity:.35
+}
+
+#prompt{
+  position:fixed;
+  top:68px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:2;
+  margin:0;
+  font-size:14px;
+  font-weight:700;
+  pointer-events:none;     /* supaya klik tembus ke canvas */
+}
+
+/* ---------- popup create node & distance ---------- */
+.overlay{
+  position:fixed;           /* left/top diisi dari JS sesuai posisi kursor */
+  z-index:3;
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:6px;
+  width:220px;
+  padding:8px 10px;
+  background:#fff;
+  border:1px solid var(--ink);
+  border-radius:8px;
+  box-shadow:0 4px 14px rgba(0,0,0,.12);
+}
+.overlay label{grid-column:1 / -1;font-size:13px}
+#create-form label{font-weight:700;font-size:14px}   /* "Create node" tebal, "Distance" biasa */
+.overlay input{
+  min-width:0;
+  padding:5px 7px;
+  border:1px solid var(--ink);
+  border-radius:5px;
+  background:#efefef;
+  font:inherit;
+  font-size:13px;
+}
+.overlay input:focus{outline:2px solid var(--blue);background:#fff}
+.overlay button{
+  padding:0 10px;
+  border:1px solid var(--ink);
+  border-radius:5px;
+  background:var(--soft);
+  font:700 12px inherit;
+  font-family:inherit;
+  cursor:pointer;
+}
+
+/* ---------- toast (pesan error / "No path found") ---------- */
+#toast{
+  position:fixed;
+  bottom:24px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:4;
+  margin:0;
+  padding:9px 16px;
+  background:var(--ink);
+  color:#fff;
+  border-radius:8px;
+  font-size:13px;
+  text-align:center;
+  max-width:90vw;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s;
+}
+#toast.show{opacity:1}
+
+/* ---------- mobile: top bar jadi ikon saja ---------- */
+@media (max-width:520px){
+  .hud-btn span{display:none}
+  .hud-btn{padding:9px 12px}
+  .hud-btn img{width:18px;height:18px}
+}
+
+
+

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PYTHON GAME</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app">
+
+        <header class="top">
+            <img src="media/icon.svg" alt="Phythons game icon" class="icon">
+            <h1>Phytons</h1>
+        </header>
+
+        <section class="panel" id="instructions" aria-labelledby="inst-title">
+            <h2 class="inst-title">How to play</h2>
+            <ul>
+                <li>Your python start in the middle of the board and moves east automatically.</li>
+                <li>Steer with the arrow keys or W, A, S, D. You cannot turn directly backwards</li>
+                <li>Eat pellets to grow. Your score equals the length of your python</li>
+                <li>Crossing the board edge brings you out on the opposite side.</li>
+                <li>Press Space (of the rewind button) to rewind up to 5 seconds</li>
+                <li>If yout python hits its own tail, the game id over</li>
+            </ul>
+
+            <form action="" id="start-form">
+                <label for="player-name">Player Name</label>
+                <input type="text" maxlength="20" autocomplete="off" required placeholder="Enter the Player name" id="player-name">
+                <button id="play-btn" class="btn" disabled type="submit">Play</button>
+            </form>
+        </section>
+
+        <section id="game" hidden aria-label="Game">
+            <div class="hud">
+                <span>Player: <strong id="hud-name"></strong></span>
+                <span>Time: <strong id="hud-time">00:00</strong></span>
+                <span aria-live="polite">Score: <strong id="hud-score">6</strong></span>
+                <span>Highscore: <strong id="hud-high">0</strong></span>
+            </div>
+
+            <div class="board-wrap">
+                <canvas id="canvas" width="960" height="600" aria-label="Game board with the python and food pellets"></canvas>
+
+                <div hidden class="overlay" id="gameover" role="alertdialog" aria-labelledby="go-title">
+                    <h2 id="go-title">Game Over</h2>
+                    <p id="go-score"></p>
+                    <p id="go-high"></p>
+                    <button id="again-btn" class="btn" type="button">Play Again</button>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="rewind-btn" class="btn" type="button">Rewind (space)</button>
+                <div id="rewind-panel" hidden>
+                    <label for="seeker">Go Back: <output id="seek-out" for="seeker">0 s</output></label>
+                    <input type="range" min="0" max="5" step="1" value="0" id="seeker">
+                    <button id="resume-btn" class="btn" type="button">Continue from here</button>
+                    <button id="cancel-btn" class="btn" type="button">Cancel Rewind</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    
+    <script src="script.js"></script>
+</body>
+</html>

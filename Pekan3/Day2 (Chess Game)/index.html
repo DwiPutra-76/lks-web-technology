@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <div id="hud">
+            <p>Giliran: <strong id="hud-turn">White</strong></p>
+            <p>Status: <strong id="hud-stats">Playing</strong></p>
+            <button id="reset-btn" type="button">Reset</button>
+        </div>
+
+        <canvas height="640" width="640" id="canvas"></canvas>
+
+        <div id="captured">
+            <div class="cap-row">
+                <p>White captured: <strong id="cap-white"></strong></p>
+            </div>
+            
+            <div class="cap-row">
+                <p>Black captured: <strong id="cap-black"></strong></p>
+            </div>
+        </div>
+    </main>
+
+    <div class="overlay" hidden id="promo">
+        <div class="modal">
+            <h2>Promosi Pion</h2>
+            <div id="promo-options"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

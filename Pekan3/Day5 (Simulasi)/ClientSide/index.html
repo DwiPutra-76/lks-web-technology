@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CargoLoad</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <div class="top">
+            <div class="title">
+                <span class="head">CargoLoad</span>
+                <br>
+                <span class="sub">(Supply Chain Route Planner)</span>
+            </div>
+
+            <div class="shortest">
+                <p>Shortest Route: <span id="shortest-route">3 checkpoints</span></p>
+            </div>
+        </div>
+
+        <canva id="canvas"></canva>
+
+        <div class="bottom-hud">
+            <button id="export-btn">
+                <img src="CLIENT SIDE MEDIA/icons/download.svg" alt="export">
+                Export Map
+            </button>
+            <button id="optimal-btn">
+                <img src="CLIENT SIDE MEDIA/icons/find_path.svg" alt="optimal-route">
+                Optimal Route
+            </button>
+            <button id="link-btn" disabled>
+                <img src="CLIENT SIDE MEDIA/icons/connect.svg" alt="link-checkpoint">
+                Link Checkpoint
+            </button>
+            <button id="remove-btn" disabled>
+                <img src="CLIENT SIDE MEDIA/icons/delete.svg" alt="remove">
+                Remove
+            </button>
+            <button id="reset-btn">
+                <img src="CLIENT SIDE MEDIA/icons/empty.svg" alt="reset">
+                Reset
+            </button>
+        </div>
+    </main>
+    <footer>
+
+    <div class="overlay" id="overlay" hidden>
+        <form action="" id="create">
+            <label for="location">Location Name</label>
+            <input type="text" id="location-name">
+            <button type="button" id="add-btn">Add</button>
+        </form>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

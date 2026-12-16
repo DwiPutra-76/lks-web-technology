@@ -1,0 +1,58 @@
+body {
+  padding-top: 3.5rem;
+  color: #212529;
+}
+
+.bg-primary,
+.navbar-dark.bg-primary,
+.btn-primary {
+  background-color: #15406a !important;
+  border-color: #15406a !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: #103653 !important;
+  border-color: #103653 !important;
+}
+
+.jumbotron {
+  background: #fafafa;
+  border-radius: 0;
+}
+
+.btn {
+  border-radius: 0;
+}
+
+.spot {
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  background: #fafafa;
+}
+
+.spot.unavailable {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.slot {
+  width: 100%;
+  padding: 1rem;
+  text-align: center;
+  background: #fafafa;
+}
+
+.slot.filled {
+  border: 2px solid #44b844;
+}
+
+footer .text-muted {
+  color: #8292a2 !important;
+}
+
+@media (max-width: 767.98px) {
+  .spot {
+    padding: 1.25rem;
+  }
+}

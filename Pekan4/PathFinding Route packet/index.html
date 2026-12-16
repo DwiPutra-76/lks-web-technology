@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="theme-color" content="#2563eb">
+    <title>Packet Routing</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="icon" href="icons/icon-192.png" type="image/png">
+</head>
+<body>
+        <div class="top-bar" id="top-bar">
+                <button class="btn" id="save-btn">Save Image</button>
+                <button class="btn" id="find-btn">Find Path</button>
+                <button class="btn" id="step-btn">Step BFS</button>
+                <button class="btn" id="anycast-btn">Anycast Server</button>
+                <button class="btn" id="connect-btn" disabled>Connect</button>
+                <button class="btn" id="off-btn" disabled>Toggle Offline</button>
+                <button class="btn danger" id="delete-btn" disabled>Delete</button>
+                <button class="btn danger" id="clear-btn">Clear</button>
+                <button class="btn muted" id="load-demo">Load Demo</button>
+        </div>
+        <svg id="canvas" xmlns="http://www.w3.org/2000/svg">
+
+            <defs>
+                <pattern id="gridMinor" width="20" height="20" patternUnits="userSpaceOnUse">
+                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#cbd5e1" stroke-width="1"></path>
+                </pattern>
+            </defs>
+
+            <rect id="bgMinor" width="100%" height="100%" fill="url(#gridMinor)"/>
+
+            <g id="world">
+                <g id="linkSlayer"></g>
+                <g id="nodeSlayer"></g>
+            </g>
+        </svg>
+
+        <div id="reach">
+            <span id="reach-title">Reachability (TTL): </span>
+            <span class="chip">1 hop: <b id="reach1">0</b></span>
+            <span class="chip">2 hop: <b id="reach2">0</b></span>
+            <span class="chip">3+ hop: <b id="reach3">0</b></span>
+        </div>
+
+        <div id="banner" class="banner" role="status" hidden></div>
+
+        <form id="nodeForm" class="popup" autocomplete="off" hidden>
+            <input id="nfName" type="text" placeholder="Hostname (e.g. Router-A)" maxlength="24">
+            <select id="nfRole" aria-label="Role">
+            <option value="STANDARD">Standard</option>
+            <option value="KEY">Auth Gateway [KEY]</option>
+            <option value="LOCKED">Restricted Core [LOCKED]</option>
+            <option value="SERVER">Server</option>
+            </select>
+            <button type="submit" class="primary">Create</button>
+        </form>
+
+        <form id="linkForm" class="popup" autocomplete="off" hidden>
+            <div id="lfTitle" class="title"></div>
+            <input id="lfWeight" type="number" min="0" step="any" inputmode="decimal" placeholder="Bandwidth / latency (e.g. 10)">
+            <button type="submit" class="primary">Connect</button>
+        </form>
+
+        <form id="linkForm" class="popup" autocomplete="off" hidden>
+            <div id="lfTitle" class="title"></div>
+            <input id="lfWeight" type="number" min="0" step="any" inputmode="decimal" placeholder="Bandwidth / latency (e.g. 10)">
+            <button type="submit" class="primary">Connect</button>
+        </form>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+        <div id="toast" role="status" aria-live="polite"></div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

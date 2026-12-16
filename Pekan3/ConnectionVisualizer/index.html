@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connection Visualizer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="hud" aria-label="Tools">
+    <button type="button" class="hud-btn" id="save-btn">
+        <img src="CLIENT SIDE MEDIA/icons/download.svg" alt="">
+        Save image
+    </button>
+    <button type="button" class="hud-btn" id="find-btn">
+        <img src="CLIENT SIDE MEDIA/icons/find_path.svg" alt="">
+        Find path
+    </button>
+    <button type="button" class="hud-btn" id="connect-btn" disabled>
+        <img src="CLIENT SIDE MEDIA/icons/connect.svg" alt="">
+        Connect
+    </button>
+    <button type="button" class="hud-btn" id="delete-btn" disabled>
+        <img src="CLIENT SIDE MEDIA/icons/delete.svg" alt="">
+        Delete
+    </button>
+    <button type="button" class="hud-btn" id="clear-btn">
+        <img src="CLIENT SIDE MEDIA/icons/empty.svg" alt="">
+        Clear
+    </button>
+  </nav>
+
+  <p id="prompt" hidden>Choose target node</p>
+
+  <canvas id="canvas"></canvas>
+
+  <form class="overlay" id="create-form" hidden autocomplete="off">
+    <label for="node-name">Create node</label>
+    <input type="text" id="node-name" required>
+    <button type="submit">Create</button>
+  </form>
+
+  <form class="overlay" id="distance-form" hidden autocomplete="off">
+    <label for="distance">Distance</label>
+    <input type="number" id="distance" min="0" step="any" required>
+    <button type="submit">Connect</button>
+  </form>
+
+  <p id="toast" role="status"></p>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confirm Deletion Dialog</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- CONFIRMATION DIALOG (Delete Transaction / Delete Wallet) -->
+  <div class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Confirm Deletion</h3>
+        <a href="overview.html" class="modal-close" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </a>
+      </div>
+
+      <div class="modal-body">
+        <p style="font-size: 0.9rem; color: var(--text-muted);">
+          Are you sure you want to delete this item? This action cannot be undone.
+        </p>
+      </div>
+
+      <div class="modal-footer">
+        <a href="overview.html" class="btn btn-outline">Cancel</a>
+        <a href="overview.html" class="btn btn-danger">Ok</a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Wallet Modal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- MODAL ADD WALLET (Shortcut: Alt+W, Close: Esc) -->
+  <div class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Add Wallet</h3>
+        <a href="overview.html" class="modal-close" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </a>
+      </div>
+
+      <form action="overview.html" method="GET">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="currency_id">Currency</label>
+            <!-- Data dari GET /api/currencies -->
+            <select id="currency_id" name="currency_id" class="form-control" required>
+              <option value="1" selected>IDR - Indonesian Rupiah (Rp)</option>
+              <option value="2">USD - US Dollar ($)</option>
+              <option value="3">EUR - Euro (€)</option>
+              <option value="4">JPY - Japanese Yen (¥)</option>
+              <option value="5">SGD - Singapore Dollar (S$)</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="name">Wallet Name</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              class="form-control"
+              placeholder="e.g., Holiday Savings"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <a href="overview.html" class="btn btn-outline">Cancel</a>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

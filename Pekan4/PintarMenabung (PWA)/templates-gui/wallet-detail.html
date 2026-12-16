@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Main Wallet</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navbar dengan tombol Logout -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="overview.html" class="brand">
+        <span class="brand-logo">P</span>
+        <span>PintarMenabung</span>
+      </a>
+      <div class="nav-actions">
+        <span class="nav-user">John Doe</span>
+        <a href="login.html" class="btn btn-logout">Logout</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <a href="overview.html" class="breadcrumb-back">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+      <span>Back to Overview</span>
+    </a>
+
+    <!-- Wallet Information & Actions -->
+    <div class="wallet-hero-card">
+      <div>
+        <!-- Klik nama wallet untuk rename (Enter simpan; kosongkan + Enter untuk hapus wallet) -->
+        <div class="editable-wallet-title">
+          <span>Main Wallet</span>
+          <span class="edit-hint-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></span>
+        </div>
+        <!-- State input inline saat nama wallet diklik: -->
+        <!-- <input type="text" class="inline-rename-input" value="Main Wallet" /> -->
+
+        <div class="wallet-hero-balance">IDR 4.900.000</div>
+      </div>
+
+      <div class="wallet-hero-actions">
+        <a href="modal-transfer.html" class="btn btn-outline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+          <span>Transfer Money</span>
+          <span class="kbd-hint">Alt+T</span>
+        </a>
+        <a href="modal-add-transaction.html" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+          <span>Add Transaction</span>
+          <span class="kbd-hint">Alt+N</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="detail-grid">
+      <!-- Summary Expense & Income per Month (Doughnut Chart) -->
+      <div class="chart-card">
+        <h3 class="section-title">Monthly Summary</h3>
+        <div class="chart-canvas-wrapper">
+          <!-- Tempat render <canvas> Chart.js -->
+          <div class="doughnut-placeholder">
+            <div class="doughnut-hole">
+              <span>Net Flow</span>
+              <strong style="color: var(--text-main); font-size: 0.85rem;">+IDR 4.9M</strong>
+            </div>
+          </div>
+        </div>
+        <!-- Labels visible in the bottom -->
+        <div class="chart-bottom-legend">
+          <div class="legend-item">
+            <span class="legend-dot" style="background: var(--income);"></span>
+            <span>Income</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot" style="background: var(--expense);"></span>
+            <span>Expense</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wallet Transactions berdasarkan Month & Year (2015 - 2030) -->
+      <div>
+        <div class="section-header">
+          <h3 class="section-title">Transactions</h3>
+          <div class="filter-controls">
+            <select class="filter-select" aria-label="Month">
+              <option value="1">January</option>
+              <option value="2">February</option>
+              <option value="3">March</option>
+              <option value="4">April</option>
+              <option value="5">May</option>
+              <option value="6" selected>June</option>
+              <option value="7">July</option>
+              <option value="8">August</option>
+              <option value="9">September</option>
+              <option value="10">October</option>
+              <option value="11">November</option>
+              <option value="12">December</option>
+            </select>
+
+            <select class="filter-select" aria-label="Year">
+              <option value="2015">2015</option>
+              <option value="2016">2016</option>
+              <option value="2017">2017</option>
+              <option value="2018">2018</option>
+              <option value="2019">2019</option>
+              <option value="2020">2020</option>
+              <option value="2021">2021</option>
+              <option value="2022">2022</option>
+              <option value="2023">2023</option>
+              <option value="2024">2024</option>
+              <option value="2025" selected>2025</option>
+              <option value="2026">2026</option>
+              <option value="2027">2027</option>
+              <option value="2028">2028</option>
+              <option value="2029">2029</option>
+              <option value="2030">2030</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="transactions-card">
+          <div class="transaction-date-header">Jun 7, 2025</div>
+          <div class="transaction-item">
+            <div class="tx-left">
+              <div class="tx-icon expense">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+              </div>
+              <div class="tx-info">
+                <div class="tx-category">Food &amp; Beverage</div>
+                <div class="tx-meta">
+                  <span class="tx-wallet-badge">Main Wallet</span>
+                  <span class="tx-note">— Lunch with team</span>
+                </div>
+              </div>
+            </div>
+            <div class="tx-amount expense">- IDR 75.000</div>
+          </div>
+
+          <div class="transaction-item">
+            <div class="tx-left">
+              <div class="tx-icon expense">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+              </div>
+              <div class="tx-info">
+                <div class="tx-category">Transportation</div>
+                <div class="tx-meta">
+                  <span class="tx-wallet-badge">Main Wallet</span>
+                </div>
+              </div>
+            </div>
+            <div class="tx-amount expense">- IDR 25.000</div>
+          </div>
+
+          <div class="transaction-date-header">Jun 1, 2025</div>
+          <div class="transaction-item">
+            <div class="tx-left">
+              <div class="tx-icon income">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>
+              </div>
+              <div class="tx-info">
+                <div class="tx-category">Salary</div>
+                <div class="tx-meta">
+                  <span class="tx-wallet-badge">Main Wallet</span>
+                  <span class="tx-note">— Monthly Salary</span>
+                </div>
+              </div>
+            </div>
+            <div class="tx-amount income">+ IDR 5.000.000</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>

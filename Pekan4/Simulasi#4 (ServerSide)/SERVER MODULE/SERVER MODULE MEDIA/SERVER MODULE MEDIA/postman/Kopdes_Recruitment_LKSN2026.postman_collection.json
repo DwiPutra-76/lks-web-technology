@@ -1,0 +1,753 @@
+{
+    "info": {
+        "_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+        "name": "LKSN 2026 - Kopdes Recruitment & Accountability REST API",
+        "description": "Official Postman Collection for Server Side Module: Kopdes Recruitment System. Fully synchronized with db-dump-v2.sql (all 14 endpoints, auth states, validation flows, and automated test scripts).",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "auth": {
+        "type": "bearer",
+        "bearer": [
+            {
+                "key": "token",
+                "value": "{{token}}",
+                "type": "string"
+            }
+        ]
+    },
+    "event": [
+        {
+            "listen": "prerequest",
+            "script": {
+                "type": "text/javascript",
+                "exec": [
+                    "pm.request.headers.upsert({ key: 'Accept', value: 'application/json' });"
+                ]
+            }
+        }
+    ],
+    "item": [
+        {
+            "name": "1. Authentication",
+            "item": [
+                {
+                    "name": "1.1 Register Citizen",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('Status code is 201 Created', function () {",
+                                    "    pm.response.to.have.status(201);",
+                                    "});",
+                                    "var jsonData = pm.response.json();",
+                                    "pm.test('Response structure matches specification & saves token', function () {",
+                                    "    pm.expect(jsonData.status).to.eql('success');",
+                                    "    pm.expect(jsonData.message).to.eql('Registration successfully');",
+                                    "    pm.expect(jsonData.data.user).to.have.all.keys('id', 'id_card_number', 'name', 'born_date', 'gender', 'address', 'regional_id', 'updated_at', 'created_at', 'token');",
+                                    "    pm.environment.set('token', jsonData.data.user.token);",
+                                    "});"
+                                ]
+                            }
+                        }
+                    ],
+                    "request": {
+                        "auth": {
+                            "type": "noauth"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"id_card_number\": \"{{register_nik}}\",\n    \"name\": \"{{register_name}}\",\n    \"born_date\": \"{{register_born_date}}\",\n    \"gender\": \"{{register_gender}}\",\n    \"address\": \"{{register_address}}\",\n    \"regional_id\": 1,\n    \"password\": \"{{citizen_password}}\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/register",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "register"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "1.2 Login Citizen (Eligible Applicant - Budi Santoso)",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('Status code is 200 OK', function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});",
+                                    "var jsonData = pm.response.json();",
+                                    "pm.test('Login response matches spec and stores Sanctum token', function () {",
+                                    "    pm.expect(jsonData.status).to.eql('success');",
+                                    "    pm.expect(jsonData.message).to.eql('Logged in successfully');",
+                                    "    pm.expect(jsonData.data.user).to.have.property('regional');",
+                                    "    pm.expect(jsonData.data.user.token).to.be.a('string');",
+                                    "    pm.environment.set('token', jsonData.data.user.token);",
+                                    "});"
+                                ]
+                            }
+                        }
+                    ],
+                    "request": {
+                        "auth": {
+                            "type": "noauth"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"id_card_number\": \"{{citizen_eligible_nik}}\",\n    \"password\": \"{{citizen_password}}\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/login",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "login"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "1.3 Login Citizen (Existing Applicant - Siti Aminah)",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('Status code is 200 OK', function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});",
+                                    "var jsonData = pm.response.json();",
+                                    "if (jsonData.data && jsonData.data.user && jsonData.data.user.token) {",
+                                    "    pm.environment.set('token', jsonData.data.user.token);",
+                                    "}"
+                                ]
+                            }
+                        }
+                    ],
+                    "request": {
+                        "auth": {
+                            "type": "noauth"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"id_card_number\": \"{{citizen_nik}}\",\n    \"password\": \"{{citizen_password}}\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/login",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "login"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "1.4 Logout Citizen",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('Status code is 200 OK', function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});",
+                                    "var jsonData = pm.response.json();",
+                                    "pm.test('Logout message matches spec', function () {",
+                                    "    pm.expect(jsonData.status).to.eql('success');",
+                                    "    pm.expect(jsonData.message).to.eql('Logout successfully');",
+                                    "});"
+                                ]
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/logout",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "logout"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "2. Citizen Validation",
+            "item": [
+                {
+                    "name": "2.1 Request Data Validation",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('Status code is 201 Created (new) or 409 Conflict (already submitted)', function () {",
+                                    "    pm.expect([201, 409]).to.include(pm.response.code);",
+                                    "});"
+                                ]
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"job_category_id\": 1,\n    \"work_experience\": \"3 tahun mengelola pembukuan kelompok tani desa\",\n    \"job_position\": \"Bendahara & Admin Keuangan\",\n    \"reason_accepted\": \"Memiliki sertifikat akuntansi dasar dan berdomisili di wilayah Kopdes\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/validations",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "validations"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "2.2 Get My Validation Status",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('Status code is 200 OK', function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});",
+                                    "var jsonData = pm.response.json();",
+                                    "pm.test('Validation structure includes category and validator', function () {",
+                                    "    pm.expect(jsonData.data).to.have.property('validation');",
+                                    "    if (jsonData.data.validation) {",
+                                    "        pm.expect(jsonData.data.validation).to.have.property('category');",
+                                    "    }",
+                                    "});"
+                                ]
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/validations",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "validations"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "3. Kopdes Job Vacancies",
+            "item": [
+                {
+                    "name": "3.1 Get All Kopdes Vacancies",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('Status code is 200 OK', function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});",
+                                    "var jsonData = pm.response.json();",
+                                    "pm.test('Vacancies array returned with category, regional, and available_positions', function () {",
+                                    "    pm.expect(jsonData.data.vacancies).to.be.an('array');",
+                                    "    pm.expect(jsonData.data.vacancies.length).to.be.above(0);",
+                                    "    var first = jsonData.data.vacancies[0];",
+                                    "    pm.expect(first).to.have.all.keys('id', 'kopdes_name', 'address', 'description', 'category', 'regional', 'available_positions');",
+                                    "});"
+                                ]
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/vacancies",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "vacancies"
+                            ],
+                            "query": [
+                                {
+                                    "key": "province",
+                                    "value": "{{filter_province}}",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "district",
+                                    "value": "{{filter_district}}",
+                                    "disabled": true
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "3.2 Get Kopdes Vacancy Details",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('Status code is 200 OK', function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});",
+                                    "var jsonData = pm.response.json();",
+                                    "pm.test('Vacancy details match spec', function () {",
+                                    "    pm.expect(jsonData.data.vacancy).to.have.property('available_positions');",
+                                    "    pm.expect(jsonData.data.vacancy.available_positions).to.be.an('array');",
+                                    "});"
+                                ]
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/vacancies/{{vacancy_id}}",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "vacancies",
+                                "{{vacancy_id}}"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "4. Job Applications",
+            "item": [
+                {
+                    "name": "4.1 Apply for Kopdes Job",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('Status code is 201 Created (eligible) or 409 Conflict (already applied)', function () {",
+                                    "    pm.expect([201, 409]).to.include(pm.response.code);",
+                                    "});",
+                                    "var jsonData = pm.response.json();",
+                                    "if (jsonData.data && jsonData.data.application) {",
+                                    "    pm.test('Application reference matches APP-YYMMDD-XXXX', function () {",
+                                    "        pm.expect(jsonData.data.application.application_reference).to.match(/^APP-\\d{6}-\\d{4}$/);",
+                                    "    });",
+                                    "    pm.environment.set('application_id', jsonData.data.application.id);",
+                                    "}"
+                                ]
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"vacancy_id\": 2,\n    \"positions\": [\n        5\n    ],\n    \"notes\": \"Siap ditempatkan penuh waktu di unit Kopdes Tani Makmur Lawang\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/applications",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "applications"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "4.2 Get All My Applications",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('Status code is 200 OK', function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});",
+                                    "var jsonData = pm.response.json();",
+                                    "pm.test('Applications array returned with vacancy and applied_positions', function () {",
+                                    "    pm.expect(jsonData.data.applications).to.be.an('array');",
+                                    "    if (jsonData.data.applications.length > 0) {",
+                                    "        pm.environment.set('application_id', jsonData.data.applications[0].id);",
+                                    "    }",
+                                    "});"
+                                ]
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/applications",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "applications"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "4.3 Get Application Details",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('Status code is 200 OK', function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});",
+                                    "var jsonData = pm.response.json();",
+                                    "pm.test('Application reference matches APP-YYMMDD-XXXX', function () {",
+                                    "    pm.expect(jsonData.data.application.application_reference).to.match(/^APP-\\d{6}-\\d{4}$/);",
+                                    "});"
+                                ]
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/applications/{{application_id}}",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "applications",
+                                "{{application_id}}"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "5. Kopdes Feedback (Tanggapan Masyarakat)",
+            "item": [
+                {
+                    "name": "5.1 Submit Kopdes Feedback",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('Status code is 201 Created', function () {",
+                                    "    pm.response.to.have.status(201);",
+                                    "});",
+                                    "var jsonData = pm.response.json();",
+                                    "pm.test('Feedback object created with rating and is_anonymous', function () {",
+                                    "    pm.expect(jsonData.data.feedback).to.have.all.keys('id', 'vacancy_id', 'rating', 'comment', 'is_anonymous', 'created_at');",
+                                    "});"
+                                ]
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"rating\": 5,\n    \"comment\": \"Pelayanan koperasi transparan dan membuka lowongan kerja nyata bagi pemuda desa.\",\n    \"is_anonymous\": false\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/vacancies/{{vacancy_id}}/feedbacks",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "vacancies",
+                                "{{vacancy_id}}",
+                                "feedbacks"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "5.2 Get Kopdes Feedbacks",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('Status code is 200 OK', function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});",
+                                    "var jsonData = pm.response.json();",
+                                    "pm.test('Contains average_rating and feedbacks array', function () {",
+                                    "    pm.expect(jsonData.data).to.have.property('average_rating');",
+                                    "    pm.expect(jsonData.data.feedbacks).to.be.an('array');",
+                                    "});"
+                                ]
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/vacancies/{{vacancy_id}}/feedbacks",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "vacancies",
+                                "{{vacancy_id}}",
+                                "feedbacks"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "6. Public Transparency & Anti-Fictive Audit",
+            "item": [
+                {
+                    "name": "6.1 Get Audit & Transparency Records",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('Status code is 200 OK', function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});",
+                                    "var jsonData = pm.response.json();",
+                                    "pm.test('National target is 19,000,000 and audits array exists', function () {",
+                                    "    pm.expect(jsonData.data.national_target).to.eql(19000000);",
+                                    "    pm.expect(jsonData.data.audits).to.be.an('array');",
+                                    "});"
+                                ]
+                            }
+                        }
+                    ],
+                    "request": {
+                        "auth": {
+                            "type": "noauth"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/audits",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "audits"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "6.2 Submit Integrity / Whistleblower Report",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('Status code is 201 Created', function () {",
+                                    "    pm.response.to.have.status(201);",
+                                    "});",
+                                    "var jsonData = pm.response.json();",
+                                    "pm.test('Report reference matches RPT-YYMMDD-XXXX', function () {",
+                                    "    pm.expect(jsonData.data.report.report_reference).to.match(/^RPT-\\d{6}-\\d{4}$/);",
+                                    "    pm.expect(jsonData.data.report.status).to.eql('UNDER_INVESTIGATION');",
+                                    "});"
+                                ]
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"vacancy_id\": 1,\n    \"issue_type\": \"FICTIVE_COOPERATIVE\",\n    \"chronology\": \"Laporan pemeriksaan operasional kantor unit koperasi dan jadwal layanan anggota.\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/audits/reports",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "audits",
+                                "reports"
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

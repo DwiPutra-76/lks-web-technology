@@ -1,0 +1,306 @@
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Fixture List</title>
+        <script src="./js/tailwindcss.js"></script>
+        <script src="./js/tailwind-config.js"></script>
+    </head>
+    <body class="min-h-screen bg-floodlight text-ink antialiased">
+        <header
+            class="border-b border-chalkline bg-floodlight/95 backdrop-blur sticky top-0 z-30"
+        >
+            <div
+                class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between"
+            >
+                <div class="flex items-center gap-6">
+                    <a
+                        aria-current="page"
+                        class="font-display text-2xl tracking-wide text-pitch active"
+                        href="fixture-list.html"
+                        data-discover="true"
+                        >FWC26</a
+                    >
+                    <nav
+                        class="hidden sm:flex items-center gap-6 font-medium text-ink/70"
+                    >
+                        <a
+                            aria-current="page"
+                            class="text-pitch active"
+                            href="fixture-list.html"
+                            data-discover="true"
+                            >Fixtures</a
+                        >
+                    </nav>
+                </div>
+                <div class="flex items-center gap-6">
+                    <a
+                        href="login.html"
+                        class="hover:text-pitch transition-colors"
+                        >Login</a
+                    ><a
+                        href="register.html"
+                        class="hover:text-pitch transition-colors"
+                        >Register</a
+                    >
+                </div>
+            </div>
+        </header>
+        <main class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10">
+            <div
+                class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-8"
+            >
+                <div>
+                    <h1 class="font-display text-4xl sm:text-5xl text-pitch">
+                        Fixtures
+                    </h1>
+                </div>
+            </div>
+            <div
+                id="fixtures-grid"
+                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+                <article
+                    data-testid="fixture-card"
+                    class="fixture-card group rounded-card border border-chalkline bg-white shadow-ticket overflow-hidden flex flex-col"
+                >
+                    <div class="p-5">
+                        <div class="flex items-center justify-between mb-4">
+                            <span
+                                class="font-mono text-[11px] uppercase tracking-wider text-pitch/70 bg-pitch-50 px-2 py-1 rounded"
+                                data-testid="fixture-stage"
+                                >GROUP STAGE</span
+                            >
+                        </div>
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="flex-1 text-center">
+                                <p
+                                    class="font-display text-xl text-ink"
+                                    data-testid="home-team"
+                                >
+                                    🇲🇽 MEX
+                                </p>
+                            </div>
+                            <span
+                                class="font-display text-lg text-amber-dark px-1"
+                                >VS</span
+                            >
+                            <div class="flex-1 text-center">
+                                <p
+                                    class="font-display text-xl text-ink"
+                                    data-testid="away-team"
+                                >
+                                    RSA 🇿🇦
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ticket-perforation mx-5"></div>
+                    <div
+                        class="p-5 flex-1 flex flex-col gap-2 text-sm text-ink/70"
+                    >
+                        <p class="flex items-center gap-2">
+                            <span data-testid="stadium-name"
+                                >Mexico City Stadium</span
+                            >
+                        </p>
+                        <p class="flex items-center gap-2">
+                            <span data-testid="match-datetime"
+                                >June 11, 2026 at 01:00 PM</span
+                            >
+                        </p>
+                    </div>
+                    <div class="px-5 pb-5">
+                        <a
+                            data-testid="view-details"
+                            class="block w-full text-center rounded-lg bg-pitch px-4 py-2.5 text-sm font-semibold text-floodlight hover:bg-pitch-light transition-colors"
+                            href="fixture-details.html"
+                            data-discover="true"
+                            >View details</a
+                        >
+                    </div>
+                </article>
+                <article
+                    data-testid="fixture-card"
+                    class="fixture-card group rounded-card border border-chalkline bg-white shadow-ticket overflow-hidden flex flex-col"
+                >
+                    <div class="p-5">
+                        <div class="flex items-center justify-between mb-4">
+                            <span
+                                class="font-mono text-[11px] uppercase tracking-wider text-pitch/70 bg-pitch-50 px-2 py-1 rounded"
+                                data-testid="fixture-stage"
+                                >GROUP STAGE</span
+                            >
+                        </div>
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="flex-1 text-center">
+                                <p
+                                    class="font-display text-xl text-ink"
+                                    data-testid="home-team"
+                                >
+                                    🇰🇷 KOR
+                                </p>
+                            </div>
+                            <span
+                                class="font-display text-lg text-amber-dark px-1"
+                                >VS</span
+                            >
+                            <div class="flex-1 text-center">
+                                <p
+                                    class="font-display text-xl text-ink"
+                                    data-testid="away-team"
+                                >
+                                    CZE 🇨🇿
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ticket-perforation mx-5"></div>
+                    <div
+                        class="p-5 flex-1 flex flex-col gap-2 text-sm text-ink/70"
+                    >
+                        <p class="flex items-center gap-2">
+                            <span data-testid="stadium-name"
+                                >Estadio Guadalajara</span
+                            >
+                        </p>
+                        <p class="flex items-center gap-2">
+                            <span data-testid="match-datetime"
+                                >June 11, 2026 at 08:00 PM</span
+                            >
+                        </p>
+                    </div>
+                    <div class="px-5 pb-5">
+                        <a
+                            data-testid="view-details"
+                            class="block w-full text-center rounded-lg bg-pitch px-4 py-2.5 text-sm font-semibold text-floodlight hover:bg-pitch-light transition-colors"
+                            href="fixture-details.html"
+                            data-discover="true"
+                            >View details</a
+                        >
+                    </div>
+                </article>
+                <article
+                    data-testid="fixture-card"
+                    class="fixture-card group rounded-card border border-chalkline bg-white shadow-ticket overflow-hidden flex flex-col"
+                >
+                    <div class="p-5">
+                        <div class="flex items-center justify-between mb-4">
+                            <span
+                                class="font-mono text-[11px] uppercase tracking-wider text-pitch/70 bg-pitch-50 px-2 py-1 rounded"
+                                data-testid="fixture-stage"
+                                >GROUP STAGE</span
+                            >
+                        </div>
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="flex-1 text-center">
+                                <p
+                                    class="font-display text-xl text-ink"
+                                    data-testid="home-team"
+                                >
+                                    🇨🇦 CAN
+                                </p>
+                            </div>
+                            <span
+                                class="font-display text-lg text-amber-dark px-1"
+                                >VS</span
+                            >
+                            <div class="flex-1 text-center">
+                                <p
+                                    class="font-display text-xl text-ink"
+                                    data-testid="away-team"
+                                >
+                                    BIH 🇧🇦
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ticket-perforation mx-5"></div>
+                    <div
+                        class="p-5 flex-1 flex flex-col gap-2 text-sm text-ink/70"
+                    >
+                        <p class="flex items-center gap-2">
+                            <span data-testid="stadium-name"
+                                >Toronto Stadium</span
+                            >
+                        </p>
+                        <p class="flex items-center gap-2">
+                            <span data-testid="match-datetime"
+                                >June 12, 2026 at 03:00 PM</span
+                            >
+                        </p>
+                    </div>
+                    <div class="px-5 pb-5">
+                        <a
+                            data-testid="view-details"
+                            class="block w-full text-center rounded-lg bg-pitch px-4 py-2.5 text-sm font-semibold text-floodlight hover:bg-pitch-light transition-colors"
+                            href="fixture-details.html"
+                            data-discover="true"
+                            >View details</a
+                        >
+                    </div>
+                </article>
+                <article
+                    data-testid="fixture-card"
+                    class="fixture-card group rounded-card border border-chalkline bg-white shadow-ticket overflow-hidden flex flex-col"
+                >
+                    <div class="p-5">
+                        <div class="flex items-center justify-between mb-4">
+                            <span
+                                class="font-mono text-[11px] uppercase tracking-wider text-pitch/70 bg-pitch-50 px-2 py-1 rounded"
+                                data-testid="fixture-stage"
+                                >GROUP STAGE</span
+                            >
+                        </div>
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="flex-1 text-center">
+                                <p
+                                    class="font-display text-xl text-ink"
+                                    data-testid="home-team"
+                                >
+                                    🇺🇸 USA
+                                </p>
+                            </div>
+                            <span
+                                class="font-display text-lg text-amber-dark px-1"
+                                >VS</span
+                            >
+                            <div class="flex-1 text-center">
+                                <p
+                                    class="font-display text-xl text-ink"
+                                    data-testid="away-team"
+                                >
+                                    PAR 🇵🇾
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ticket-perforation mx-5"></div>
+                    <div
+                        class="p-5 flex-1 flex flex-col gap-2 text-sm text-ink/70"
+                    >
+                        <p class="flex items-center gap-2">
+                            <span data-testid="stadium-name"
+                                >Los Angeles Stadium</span
+                            >
+                        </p>
+                        <p class="flex items-center gap-2">
+                            <span data-testid="match-datetime"
+                                >June 12, 2026 at 06:00 PM</span
+                            >
+                        </p>
+                    </div>
+                    <div class="px-5 pb-5">
+                        <a
+                            data-testid="view-details"
+                            class="block w-full text-center rounded-lg bg-pitch px-4 py-2.5 text-sm font-semibold text-floodlight hover:bg-pitch-light transition-colors"
+                            href="fixture-details.html"
+                            data-discover="true"
+                            >View details</a
+                        >
+                    </div>
+                </article>
+            </div>
+        </main>
+    </body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Transaction Modal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- MODAL ADD TRANSACTION (Shortcut: Alt+N, Close: Esc) -->
+  <div class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Add Transaction</h3>
+        <a href="overview.html" class="modal-close" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </a>
+      </div>
+
+      <form action="overview.html" method="GET">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="wallet_id">Wallet</label>
+            <!-- Auto-selected jika dibuka dari halaman Detail Wallet -->
+            <select id="wallet_id" name="wallet_id" class="form-control" required>
+              <option value="1" selected>Main Wallet (IDR)</option>
+              <option value="2">Emergency Fund (IDR)</option>
+              <option value="3">USD Account (USD)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="category_id">Category</label>
+            <!-- Data dari GET /api/categories (type: EXPENSE / INCOME) -->
+            <select id="category_id" name="category_id" class="form-control" required>
+              <optgroup label="Expense">
+                <option value="5" selected>Food &amp; Beverage</option>
+                <option value="6">Transportation</option>
+                <option value="7">Shopping</option>
+                <option value="8">Bills &amp; Utilities</option>
+                <option value="9">Entertainment</option>
+                <option value="10">Health</option>
+              </optgroup>
+              <optgroup label="Income">
+                <option value="1">Salary</option>
+                <option value="2">Bonus</option>
+                <option value="3">Investment</option>
+                <option value="4">Other Income</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="amount">Amount</label>
+            <input
+              type="number"
+              id="amount"
+              name="amount"
+              class="form-control"
+              placeholder="75000"
+              min="1"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="date">Date</label>
+            <input
+              type="date"
+              id="date"
+              name="date"
+              class="form-control"
+              value="2025-06-07"
+              required
+            />
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="note">Note (Optional)</label>
+            <input
+              type="text"
+              id="note"
+              name="note"
+              class="form-control"
+              placeholder="Add a short note..."
+            />
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <a href="overview.html" class="btn btn-outline">Cancel</a>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkers Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <div id="hud">
+            <p id="" class="dt-white">Putih: <span id="hud-count-white"></span></p>
+            <h2 id="">Giliran: <span id="hud-turn"></span></h2>
+            <p id="" class="dt-black">Hitam: <span id="hud-count-black"></span></p>
+        </div>
+        
+        <div id="board">
+            <canvas id="canvas" width="640" height="640"></canvas>
+        </div>
+        
+        <button id="reset-btn" type="button">Reset</button>
+    </main>
+
+    <div id="overlay" class="overlay" hidden>
+        <div id="modal" class="modal">
+            <h2 id="text-winner"></h2>
+            <p id="winner-reason"></p>
+            <button id="again-btn" type="button">Main lagi</button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

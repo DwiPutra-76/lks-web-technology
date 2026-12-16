@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government Bureaucracy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="top-bar">
+        <button class="btn" id="save-btn">Save Image</button>
+        <button class="btn" id="find-btn">Find Path</button>
+        <button class="btn" id="step-btn">Step BFS</button>
+        <button class="btn" id="connect-btn" disabled>Connect</button>
+        <button class="btn" id="closed-btn" disabled>Toggle Closed</button>
+        <button class="btn danger" id="delete-btn" disabled>Delete</button>
+        <button class="btn danger" id="clear-btn">Clear</button>
+    </div>
+
+    <svg id="canvas">
+        <defs>
+            <pattern id="gridMinor" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+            </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#gridMinor)"/>
+        <g id="world"></g>
+    </svg>
+
+    <form action="" id="create-form" hidden>
+        <input type="text" id="nfName" placeholder="e.g., Loket-RT">
+        <select name="nfRole" id="nfRole">
+            <option value="STANDARD">Standard Desk</option>
+            <option value="KEY">Stamp & Letter Counter</option>
+            <option value="LOCKED">Final Approval Vault</option>
+            <option value="COUNTER">Public Service Counter</option>
+        </select>
+        <button type="submit" id="create-btn">Create</button>
+    </form>
+
+    <!-- <script>
+        
+    </script> -->
+
+    <script src="script.js"></script>
+</body>
+</html>

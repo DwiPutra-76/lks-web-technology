@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Overview</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navbar dengan tombol Logout saat user sudah login -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="overview.html" class="brand">
+        <span class="brand-logo">P</span>
+        <span>PintarMenabung</span>
+      </a>
+      <div class="nav-actions">
+        <span class="nav-user">John Doe</span>
+        <a href="login.html" class="btn btn-logout">Logout</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- User Wallets Section -->
+    <section class="wallets-section">
+      <div class="section-header">
+        <h2 class="section-title">Balance</h2>
+      </div>
+
+      <div class="wallets-grid">
+        <a href="wallet-detail.html" class="wallet-card">
+          <div class="wallet-name">Main Wallet</div>
+          <div class="wallet-balance">IDR 4.900.000</div>
+        </a>
+
+        <a href="wallet-detail.html" class="wallet-card">
+          <div class="wallet-name">Emergency Fund</div>
+          <div class="wallet-balance">IDR 1.500.000</div>
+        </a>
+
+        <a href="wallet-detail.html" class="wallet-card">
+          <div class="wallet-name">USD Account</div>
+          <div class="wallet-balance">USD 88</div>
+        </a>
+
+        <!-- Tombol "+" di bawah Balance section untuk membuka modal Add Wallet (Alt+W) -->
+        <a href="modal-add-wallet.html" class="wallet-card wallet-card-add">
+          <span class="add-icon-circle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span>
+          <span>Add Wallet <small>(Alt+W)</small></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Recent Transactions Section (dari semua wallet) -->
+    <section>
+      <div class="section-header">
+        <h2 class="section-title">Recent Transactions</h2>
+        <a href="modal-add-transaction.html" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+          <span>Add Transaction</span>
+          <span class="kbd-hint">Alt+N</span>
+        </a>
+      </div>
+
+      <div class="transactions-card">
+        <!-- Tanggal format human-readable, tampil sekali per grup tanggal -->
+        <div class="transaction-date-header">Jun 7, 2025</div>
+
+        <div class="transaction-item">
+          <div class="tx-left">
+            <!-- Red icon untuk EXPENSE -->
+            <div class="tx-icon expense">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+            </div>
+            <div class="tx-info">
+              <div class="tx-category">Food &amp; Beverage</div>
+              <div class="tx-meta">
+                <span class="tx-wallet-badge">Main Wallet</span>
+                <span class="tx-note">— Lunch with team</span>
+              </div>
+            </div>
+          </div>
+          <div class="tx-amount expense">- IDR 75.000</div>
+        </div>
+
+        <!-- Transaksi pada tanggal yang sama: header tanggal tidak diulang -->
+        <div class="transaction-item">
+          <div class="tx-left">
+            <div class="tx-icon expense">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+            </div>
+            <div class="tx-info">
+              <div class="tx-category">Transportation</div>
+              <div class="tx-meta">
+                <span class="tx-wallet-badge">Main Wallet</span>
+              </div>
+            </div>
+          </div>
+          <div class="tx-amount expense">- IDR 25.000</div>
+        </div>
+
+        <div class="transaction-item">
+          <div class="tx-left">
+            <div class="tx-icon expense">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            </div>
+            <div class="tx-info">
+              <div class="tx-category">Shopping</div>
+              <div class="tx-meta">
+                <span class="tx-wallet-badge">USD Account</span>
+                <span class="tx-note">— Domain renewal</span>
+              </div>
+            </div>
+          </div>
+          <div class="tx-amount expense">- USD 12</div>
+        </div>
+
+        <div class="transaction-date-header">Jun 5, 2025</div>
+
+        <div class="transaction-item">
+          <div class="tx-left">
+            <!-- Green icon untuk INCOME -->
+            <div class="tx-icon income">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>
+            </div>
+            <div class="tx-info">
+              <div class="tx-category">Bonus</div>
+              <div class="tx-meta">
+                <span class="tx-wallet-badge">Emergency Fund</span>
+                <span class="tx-note">— Project completion bonus</span>
+              </div>
+            </div>
+          </div>
+          <div class="tx-amount income">+ IDR 1.500.000</div>
+        </div>
+
+        <div class="transaction-date-header">Jun 1, 2025</div>
+
+        <div class="transaction-item">
+          <div class="tx-left">
+            <div class="tx-icon income">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>
+            </div>
+            <div class="tx-info">
+              <div class="tx-category">Salary</div>
+              <div class="tx-meta">
+                <span class="tx-wallet-badge">Main Wallet</span>
+                <span class="tx-note">— Monthly Salary</span>
+              </div>
+            </div>
+          </div>
+          <div class="tx-amount income">+ IDR 5.000.000</div>
+        </div>
+      </div>
+
+      <p class="helper-caption">Double-click on a transaction item to delete it.</p>
+    </section>
+  </main>
+
+</body>
+</html>
